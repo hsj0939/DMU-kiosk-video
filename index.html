@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sora Video Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+            cursor: none; /* 마우스 커서 숨김 (키오스크 전용) */
+            user-select: none; /* 드래그 방지 */
+        }
+
+        body {
+            overflow: hidden;
+            background-color: #000;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- 비디오 컨테이너 --- */
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover; /* 비율 유지하며 꽉 채우기 */
+        }
+
+        /* --- 오버레이 (텍스트 가독성용) --- */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2); /* 영상 밝기에 따라 투명도(0.0 ~ 1.0) 조절 */
+            z-index: 2;
+        }
+
+        /* --- 텍스트 콘텐츠 --- */
+        .content {
+            position: absolute;
+            bottom: 100px; /* 하단 여백 */
+            left: 60px;   /* 좌측 여백 */
+            color: white;
+            z-index: 3;
+            text-align: left;
+        }
+
+        .title {
+            font-size: 5rem; /* 제목 크기 */
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            opacity: 0;
+            animation: slideUp 1.5s ease-out 0.5s forwards;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 400;
+            opacity: 0;
+            animation: slideUp 1.5s ease-out 0.8s forwards;
+            padding-left: 5px;
+            border-left: 4px solid #3b82f6; /* 파란색 포인트 라인 */
+            padding-left: 15px;
+        }
+
+        /* 등장 애니메이션 */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <!-- 
+            [동영상 넣는 방법]
+            1. 준비한 동영상 파일(예: my_video.mp4)을 index.html과 같은 폴더에 넣으세요.
+            2. 아래 <source> 태그의 src 값을 파일 이름으로 변경하세요.
+               예시: src="my_video.mp4"
+        -->
+        <video id="bg-video" autoplay muted loop playsinline>
+            <!-- 👇 아래 주소를 지우고 내 파일 이름(예: "sora_video.mp4")을 적으세요 -->
+            <source src="DMU_video.mp4" type="video/mp4">
+            지원되지 않는 브라우저입니다.
+        </video>
+        
+        <!-- 영상만 깨끗하게 보고 싶으면 아래 .overlay, .content div를 삭제하세요 -->
+        <div class="overlay"></div>
+    </div>
+
+    <!-- 화면 하단 텍스트 -->
+    <div class="content">
+        <h1 class="title">ART SPACE</h1>
+        <p class="subtitle">Create with Sora AI</p>
+    </div>
+
+    <script>
+        // 우클릭 방지 (키오스크 보안)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // 영상 오류 시 자동 새로고침 (장시간 재생 시 멈춤 방지)
+        const video = document.getElementById('bg-video');
+        video.addEventListener('error', function() {
+            console.log('Video Error! Reloading...');
+            setTimeout(() => {
+                location.reload();
+            }, 5000);
+        });
+    </script>
+
+</body>
+</html>
